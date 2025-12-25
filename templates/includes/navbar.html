@@ -12,7 +12,14 @@
             <div class="navbar-collapse collapse w-100" id="navbar">
                 <ul class="navbar-nav ml-auto">
                     <li class="nav-item">
-                        <a class="nav-link dropdown-toggle" href="{% url 'home' %}">
+                        <a
+                          {% if '/' == request.path %}
+                          class="nav-link active"
+                          {% else %}
+                          class="nav_link"
+                          {% endif %}
+                         href="{% url 'home' %}">
+
                             Home
                         </a>
                     </li>
@@ -21,10 +28,17 @@
                             Cars
                         </a>
                     </li>
+
                     <li class="nav-item">
-                        <a class="nav-link" href="{% url 'about' %}">
+                        <a
+                          {% if 'about' in request.path %}
+                          class="nav-link active"
+                          {% else %}
+                          class="nav-link"
+                          {% endif %}
+                          href="{% url 'about' %}">
                             About
-                        </a>
+                          </a>
                     </li>
                     <li class="nav-item">
                         <a class="nav-link" href="{% url 'services' %}">
@@ -34,7 +48,7 @@
 
 
                     <li class="nav-item dropdown">
-                        <a class="nav-link" href="contact.html">Contact</a>
+                        <a class="nav-link" href="{% url 'contact' %}">Contact</a>
                     </li>
                     <li class="nav-item dropdown m-hide">
                         <a href="#full-page-search" class="nav-link h-icon">
